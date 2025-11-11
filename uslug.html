@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus.by - Услуги</title>
+    <style>
+        /* === ОСНОВНЫЕ СТИЛИ === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: #0f0f23;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* === СЕКЦИЯ УСЛУГ === */
+        #uslugi {
+            padding: 40px 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .services-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #8B5CF6, #C084FC);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* === ГРУППЫ УСЛУГ === */
+        .service-group {
+            margin-bottom: 50px;
+        }
+
+        .group-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 15px;
+        }
+
+        .group-title {
+            font-size: 1.6rem;
+            color: #8B5CF6;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .group-desc {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* === СЕТКА КАРТОЧЕК === */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        /* === КАРТОЧКИ УСЛУГ === */
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 0;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #8B5CF6;
+            box-shadow:
+                0 20px 40px rgba(139, 92, 246, 0.25),
+                0 0 0 1px rgba(139, 92, 246, 0.1);
+        }
+
+        .card-header {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .card-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .price-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #8B5CF6, #C084FC);
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .service-desc {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .service-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 15px;
+        }
+
+        .feature-tag {
+            background: rgba(139, 92, 246, 0.2);
+            color: #C084FC;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .detail-btn {
+            background: transparent;
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            color: #8B5CF6;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-btn:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: #8B5CF6;
+            transform: translateX(3px);
+        }
+
+        /* === ОСОБЫЕ СТИЛИ ДЛЯ ПАКЕТОВ === */
+        .service-card.premium {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(192, 132, 252, 0.05));
+            border: 1px solid rgba(139, 92, 246, 0.4);
+        }
+
+        .service-card.premium .price-tag {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+        }
+
+        /* === СЕКЦИЯ ДЕТАЛЕЙ - С КРЕСТИКОМ === */
+        .details-section {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .details-section.active {
+            display: block;
+        }
+
+        .details-container {
+            max-width: 700px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* КРЕСТИК ЗАКРЫТИЯ */
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            background: rgba(139, 92, 246, 0.25);
+            border-color: #8B5CF6;
+            transform: rotate(90deg);
+        }
+
+        .close-btn::before,
+        .close-btn::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 2px;
+            background: #C084FC;
+            border-radius: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn::before {
+            transform: rotate(45deg);
+        }
+
+        .close-btn::after {
+            transform: rotate(-45deg);
+        }
+
+        .close-btn:hover::before,
+        .close-btn:hover::after {
+            background: #8B5CF6;
+        }
+
+        .details-content {
+            display: none;
+        }
+
+        .details-content.active {
+            display: block;
+        }
+
+        .details-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            padding-right: 50px;
+            /* Место для крестика */
+        }
+
+        .details-title {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            background: linear-gradient(45deg, #8B5CF6, #C084FC);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .details-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .details-grid {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .detail-block {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 18px;
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .detail-block:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .detail-block h3 {
+            color: #8B5CF6;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            border-left: 3px solid #8B5CF6;
+            padding-left: 10px;
+            font-weight: 600;
+        }
+
+        .detail-block ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .detail-block li {
+            position: relative;
+            padding: 6px 0;
+            color: rgba(255, 255, 255, 0.85);
+            padding-left: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .detail-block li::before {
+            content: '•';
+            color: #8B5CF6;
+            position: absolute;
+            left: 6px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .timeline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            background: rgba(139, 92, 246, 0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .timeline::before {
+            content: '⏱';
+            font-size: 0.9rem;
+        }
+
+        .price-block {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .final-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #8B5CF6;
+            margin-bottom: 12px;
+            background: linear-gradient(45deg, #8B5CF6, #C084FC);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .price-note {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            margin-bottom: 18px;
+            line-height: 1.4;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .order-btn {
+            background: linear-gradient(135deg, #8B5CF6, #C084FC);
+            color: #000;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 10px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            width: 100%;
+            max-width: 280px;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        /* === АДАПТИВ ДЛЯ ДЕТАЛЕЙ === */
+        @media (max-width: 768px) {
+            .details-section {
+                padding: 10px;
+            }
+
+            .details-container {
+                padding: 20px 15px;
+                margin: 10px auto;
+                border-radius: 14px;
+            }
+
+            .close-btn {
+                top: 15px;
+                right: 15px;
+                width: 35px;
+                height: 35px;
+            }
+
+            .close-btn::before,
+            .close-btn::after {
+                width: 16px;
+            }
+
+            .details-header {
+                padding-right: 40px;
+            }
+
+            .details-title {
+                font-size: 1.5rem;
+            }
+
+            .details-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .details-grid {
+                gap: 15px;
+            }
+
+            .detail-block {
+                padding: 15px;
+            }
+
+            .detail-block h3 {
+                font-size: 1rem;
+            }
+
+            .detail-block li {
+                font-size: 0.85rem;
+                padding: 5px 0;
+                padding-left: 16px;
+            }
+
+            .final-price {
+                font-size: 1.6rem;
+            }
+
+            .order-btn {
+                padding: 12px 30px;
+                font-size: 0.9rem;
+                max-width: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .details-container {
+                padding: 18px 12px;
+            }
+
+            .close-btn {
+                top: 12px;
+                right: 12px;
+                width: 32px;
+                height: 32px;
+            }
+
+            .close-btn::before,
+            .close-btn::after {
+                width: 14px;
+            }
+
+            .details-header {
+                padding-right: 35px;
+            }
+
+            .details-title {
+                font-size: 1.3rem;
+            }
+
+            .detail-block {
+                padding: 12px;
+            }
+
+            .detail-block li {
+                font-size: 0.8rem;
+            }
+
+            .final-price {
+                font-size: 1.4rem;
+            }
+
+            .price-note {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- СЕКЦИЯ УСЛУГ -->
+    <section id="uslugi">
+        <div class="services-header">
+            <h2 class="services-title">Услуги</h2>
+        </div>
+
+        <!-- ГРУППА 1: КОМПЛЕКСНЫЕ ПАКЕТЫ -->
+        <div class="service-group">
+            <div class="group-header">
+                <h3 class="group-title">Комплексные пакеты</h3>
+                <p class="group-desc">Единая стратегия, где каждый инструмент умножает результат другого</p>
+            </div>
+            <div class="services-grid">
+                <!-- START -->
+                <div class="service-card" onclick="showDetails('start-details')">
+                    <div class="card-header">
+                        <div class="card-image">
+                            <img src="img/road.png" loading="lazy" alt="START">
+                        </div>
+                        <div class="price-tag">1400 BYN</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="service-title">Пакет START</h3>
+                        <p class="service-desc">Идеальный старт для бизнеса: лендинг + ведение Instagram</p>
+                        <div class="service-features">
+                            <span class="feature-tag">Лендинг</span>
+                            <span class="feature-tag">SMM</span>
+                            <span class="feature-tag">5-8 дней</span>
+                        </div>
+                        <div class="card-footer">
+                            <button class="detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BUSINESS -->
+                <div class="service-card" onclick="showDetails('business-details')">
+                    <div class="card-header">
+                        <div class="card-image">
+                            <img src="img/business.png" loading="lazy" alt="BUSINESS">
+                        </div>
+                        <div class="price-tag">2800 BYN</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="service-title">Пакет BUSINESS</h3>
+                        <p class="service-desc">Полное продвижение: сайт + SMM + таргет + аналитика</p>
+                        <div class="service-features">
+                            <span class="feature-tag">Многостраничник</span>
+                            <span class="feature-tag">Таргет</span>
+                            <span class="feature-tag">Аналитика</span>
+                        </div>
+                        <div class="card-footer">
+                            <button class="detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PREMIUM -->
+                <div class="service-card premium" onclick="showDetails('premium-details')">
+                    <div class="card-header">
+                        <div class="card-image">
+                            <img src="img/premium2.png" loading="lazy" alt="PREMIUM">
+                        </div>
+                        <div class="price-tag">5000 BYN/мес</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="service-title">Пакет PREMIUM</h3>
+                        <p class="service-desc">IT-отдел «в аренду» - полное сопровождение бизнеса</p>
+                        <div class="service-features">
+                            <span class="feature-tag">24/7 поддержка</span>
+                            <span class="feature-tag">Стратегия</span>
+                            <span class="feature-tag">Полный цикл</span>
+                        </div>
+                        <div class="card-footer">
+                            <button class="detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ГРУППА 2: РАЗРАБОТКА САЙТОВ -->
+        <div class="service-group">
+            <div class="group-header">
+                <h3 class="group-title">Разработка сайтов</h3>
+                <p class="group-desc">Увеличиваем продажи от 30% - ваш круглосуточный продавец и представитель</p>
+            </div>
+            <div class="services-grid">
+                <!-- ЛЕНДИНГ -->
+                <div class="service-card" onclick="showDetails('landing-details')">
+                    <div class="card-header">
+                        <div class="card-image">
+                            <img src="img/lending.png" loading="lazy" alt="Лендинг">
+                        </div>
+                        <div class="price-tag">от 900 BYN</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="service-title">Лендинг</h3>
+                        <p class="service-desc">Одностраничный сайт-визитка для быстрого старта</p>
+                        <div class="service-features">
+                            <span class="feature-tag">1 страница</span>
+                            <span class="feature-tag">Адаптив</span>
+                            <span class="feature-tag">SEO</span>
+                        </div>
+                        <div class="card-footer">
+                            <button class="detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- МНОГОСТРАНИЧНИК -->
+                <div class="service-card" onclick="showDetails('multipage-details')">
+                    <div class="card-header">
+                        <div class="card-image">
+                            <img src="img/site.png" loading="lazy" alt="Многостраничный">
+                        </div>
+                        <div class="price-tag">от 1600 BYN</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="service-title">Многостраничный сайт</h3>
+                        <p class="service-desc">Сайт от 3 страниц с полным функционалом для бизнеса</p>
+                        <div class="service-features">
+                            <span class="feature-tag">3+ страниц</span>
+                            <span class="feature-tag">Формы</span>
+                            <span class="feature-tag">Галерея</span>
+                        </div>
+                        <div class="card-footer">
+                            <button class="detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- РЕДИЗАЙН -->
+                <div class="service-card" onclick="showDetails('redesign-details')">
+                    <div class="card-header">
+                        <div class="card-image">
+                            <img src="img/redesign.png" loading="lazy" alt="Редизайн">
+                        </div>
+                        <div class="price-tag">от 200 BYN</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="service-title">Редизайн/доработка</h3>
+                        <p class="service-desc">Дешево, быстро, качественно - улучшим существующий сайт</p>
+                        <div class="service-features">
+                            <span class="feature-tag">Анализ</span>
+                            <span class="feature-tag">Оптимизация</span>
+                            <span class="feature-tag">Современный вид</span>
+                        </div>
+                        <div class="card-footer">
+                            <button class="detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ГРУППА 3: SMM И ТАРГЕТ -->
+        <div class="service-group">
+            <div class="group-header">
+                <h3 class="group-title">SMM и таргетированная реклама</h3>
+                <p class="group-desc">Узнаваемость и увеличение продаж в одном флаконе. Приводим клиентов, а не
+                    пробегающих пользователей</p>
+            </div>
+            <div class="services-grid">
+                <!-- SMM -->
+                <div class="service-card" onclick="showDetails('smm-details')">
+                    <div class="card-header">
+                        <div class="card-image">
+                            <img src="img/social-m.png" loading="lazy" alt="SMM">
+                        </div>
+                        <div class="price-tag">от 800 BYN/мес</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="service-title">SMM - ведение</h3>
+                        <p class="service-desc">Контент + стратегия продвижения в социальных сетях</p>
+                        <div class="service-features">
+                            <span class="feature-tag">Контент-план</span>
+                            <span class="feature-tag">Аналитика</span>
+                            <span class="feature-tag">Сообщество</span>
+                        </div>
+                        <div class="card-footer">
+                            <button class="detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ТАРГЕТ -->
+                <div class="service-card" onclick="showDetails('target-details')">
+                    <div class="card-header">
+                        <div class="card-image">
+                            <img src="img/target.png" loading="lazy" alt="Таргет">
+                        </div>
+                        <div class="price-tag">от 850 BYN/мес</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="service-title">Таргет реклама</h3>
+                        <p class="service-desc">Настройка и ведение рекламных кампаний в Facebook/Instagram</p>
+                        <div class="service-features">
+                            <span class="feature-tag">Facebook/Inst</span>
+                            <span class="feature-tag">Анализ ЦА</span>
+                            <span class="feature-tag">Оптимизация</span>
+                        </div>
+                        <div class="card-footer">
+                            <button class="detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КОМПЛЕКСНЫЙ SMM -->
+                <div class="service-card" onclick="showDetails('complex-details')">
+                    <div class="card-header">
+                        <div class="card-image">
+                            <img src="img/poket.png" loading="lazy" alt="Комплексный">
+                        </div>
+                        <div class="price-tag">от 1500 BYN/мес</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="service-title">Комплексный SMM</h3>
+                        <p class="service-desc">SMM + таргет = максимальный охват и конверсия</p>
+                        <div class="service-features">
+                            <span class="feature-tag">SMM</span>
+                            <span class="feature-tag">Таргет</span>
+                            <span class="feature-tag">Стратегия</span>
+                        </div>
+                        <div class="card-footer">
+                            <button class="detail-btn">Подробнее</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ ДЕТАЛЕЙ -->
+    <section id="details-section" class="details-section">
+        <div class="details-container">
+            <button class="close-btn" onclick="hideDetails()"></button>
+
+            <!-- START -->
+            <div class="details-content" id="start-details">
+                <div class="details-header">
+                    <h2 class="details-title">Пакет START</h2>
+                    <p class="details-subtitle">Идеальный старт для бизнеса: лендинг + ведение Instagram</p>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-block">
+                        <h3>Лендинг "под ключ"</h3>
+                        <ul>
+                            <li>Фиксированный дедлайн - 5-8 дней</li>
+                            <li>Тех. поддержка (корректировка сайта) - 5 дней после сдачи</li>
+                            <li>Уникальный дизайн в вашем стиле с нуля</li>
+                            <li>Полная адаптация под ВСЕ устройства</li>
+                            <li>Интеграция с Яндекс и Google Search</li>
+                            <li>Базовая SEO-оптимизация</li>
+                            <li>Форма отправки сообщений на почту</li>
+                            <li>Хостинг и домен на 1 месяц в подарок</li>
+                        </ul>
+                        <div class="timeline">Срок выполнения: 5-8 рабочих дней</div>
+                    </div>
+
+                    <div class="detail-block">
+                        <h3>Ведение Instagram 1 месяц</h3>
+                        <ul>
+                            <li>Разработка контент-стратегии</li>
+                            <li>5 постов в неделю</li>
+                            <li>3 сторис ежедневно</li>
+                            <li>Работа с хештегами и геометками</li>
+                            <li>Еженедельная аналитика эффективности</li>
+                            <li>Подбор визуального стиля</li>
+                            <li>Настройка шапки профиля</li>
+                            <li>Рекомендации по контенту</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="price-block">
+                    <div class="final-price">1400 BYN</div>
+                    <p class="price-note">Оплата в 2 этапа: 50% предоплата, 50% после сдачи проекта</p>
+                    <button class="order-btn">Заказать пакет</button>
+                </div>
+            </div>
+
+            <!-- BUSINESS -->
+            <div class="details-content" id="business-details">
+                <div class="details-header">
+                    <h2 class="details-title">Пакет BUSINESS</h2>
+                    <p class="details-subtitle">Полное продвижение: сайт + SMM + таргет + аналитика</p>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-block">
+                        <h3>Многостраничный сайт</h3>
+                        <ul>
+                            <li>Фиксированный дедлайн - 10-14 дней</li>
+                            <li>Тех. поддержка (корректировка сайта) - 5 дней после сдачи</li>
+                            <li>Индивидуальный дизайн в вашем стиле с нуля</li>
+                            <li>Количество страниц - до 8</li>
+                            <li>Полная адаптация под ВСЕ устройства</li>
+                            <li>Интеграция с Яндекс и Google Search</li>
+                            <li>Контактные формы и обратная связь</li>
+                            <li>Раздел с отзывами клиентов</li>
+                            <li>Галерея работ/портфолио</li>
+                            <li>Хостинг и домен на 1 месяц в подарок</li>
+                        </ul>
+                        <div class="timeline">Срок выполнения: 10-14 рабочих дней</div>
+                    </div>
+
+                    <div class="detail-block">
+                        <h3>SMM + Таргет</h3>
+                        <ul>
+                            <li>Полное ведение социальных сетей</li>
+                            <li>Настройка таргетированной рекламы</li>
+                            <li>Синхронизация контентной и рекламной стратегий</li>
+                            <li>Комплексная аналитика эффективности</li>
+                            <li>Регулярные корректировки и улучшения</li>
+                            <li>Увеличение охвата и вовлеченности</li>
+                            <li>A/B тестирование креативов</li>
+                            <li>Работа с ретаргетингом</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="price-block">
+                    <div class="final-price">2800 BYN</div>
+                    <p class="price-note">Оплата в 3 этапа: 30% предоплата, 40% после дизайна, 30% после сдачи</p>
+                    <button class="order-btn">Заказать пакет</button>
+                </div>
+            </div>
+
+            <!-- PREMIUM -->
+            <div class="details-content" id="premium-details">
+                <div class="details-header">
+                    <h2 class="details-title">Пакет PREMIUM</h2>
+                    <p class="details-subtitle">IT-отдел «в аренду» - полное сопровождение бизнеса</p>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-block">
+                        <h3>Полное IT-сопровождение</h3>
+                        <ul>
+                            <li>Приоритетная техническая поддержка 24/7</li>
+                            <li>Ежемесячные стратегические сессии</li>
+                            <li>Глубокий конкурентный анализ</li>
+                            <li>Персональный менеджер проекта</li>
+                            <li>Регулярные улучшения и обновления</li>
+                            <li>Мониторинг показателей эффективности</li>
+                            <li>Оптимизация пользовательского опыта</li>
+                            <li>Резервное копирование данных</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-block">
+                        <h3>Комплексный маркетинг</h3>
+                        <ul>
+                            <li>Разработка маркетинговой стратегии</li>
+                            <li>Анализ рынка и целевой аудитории</li>
+                            <li>Позиционирование бренда</li>
+                            <li>KPI и метрики эффективности</li>
+                            <li>План развития на 6 месяцев</li>
+                            <li>Управление репутацией бренда</li>
+                            <li>Кросс-канальное продвижение</li>
+                            <li>Регулярные отчеты и аналитика</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="price-block">
+                    <div class="final-price">5000 BYN/мес</div>
+                    <p class="price-note">Ежемесячная оплата, минимальный срок сотрудничества - 3 месяца</p>
+                    <button class="order-btn">Заказать пакет</button>
+                </div>
+            </div>
+
+            <!-- ЛЕНДИНГ -->
+            <div class="details-content" id="landing-details">
+                <div class="details-header">
+                    <h2 class="details-title">Лендинг</h2>
+                    <p class="details-subtitle">Одностраничный сайт-визитка для быстрого старта</p>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-block">
+                        <h3>Что входит в услугу</h3>
+                        <ul>
+                            <li>Прототипирование и проектирование структуры</li>
+                            <li>Уникальный дизайн с учетом вашего бренда</li>
+                            <li>Адаптивная верстка под все устройства</li>
+                            <li>Оптимизация скорости загрузки</li>
+                            <li>Базовая SEO-настройка</li>
+                            <li>Формы обратной связи</li>
+                            <li>Интеграция с аналитикой</li>
+                            <li>Тестирование на разных браузерах</li>
+                        </ul>
+                        <div class="timeline">Срок выполнения: 5-7 рабочих дней</div>
+                    </div>
+
+                    <div class="detail-block">
+                        <h3>Дополнительные опции</h3>
+                        <ul>
+                            <li>Регистрация домена - от 20 BYN/год</li>
+                            <li>Хостинг - от 100 BYN/год</li>
+                            <li>SSL-сертификат - бесплатно</li>
+                            <li>Дополнительные языковые версии - от 300 BYN</li>
+                            <li>Интеграция с CRM - от 200 BYN</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="price-block">
+                    <div class="final-price">от 900 BYN</div>
+                    <p class="price-note">Точная стоимость зависит от сложности дизайна и функционала</p>
+                    <button class="order-btn">Заказать услугу</button>
+                </div>
+            </div>
+
+            <!-- МНОГОСТРАНИЧНИК -->
+            <div class="details-content" id="multipage-details">
+                <div class="details-header">
+                    <h2 class="details-title">Многостраничный сайт</h2>
+                    <p class="details-subtitle">Сайт от 3 страниц с полным функционалом для бизнеса</p>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-block">
+                        <h3>Базовый функционал</h3>
+                        <ul>
+                            <li>Разработка от 3 страниц</li>
+                            <li>Уникальный дизайн каждой страницы</li>
+                            <li>Адаптивная верстка</li>
+                            <li>Система управления контентом</li>
+                            <li>Контактные формы</li>
+                            <li>Галерея изображений</li>
+                            <li>Блог/новостная лента</li>
+                            <li>Поиск по сайту</li>
+                        </ul>
+                        <div class="timeline">Срок выполнения: 10-20 рабочих дней</div>
+                    </div>
+
+                    <div class="detail-block">
+                        <h3>Расширенные возможности</h3>
+                        <ul>
+                            <li>Личный кабинет пользователя</li>
+                            <li>Система бронирования/записи</li>
+                            <li>Интеграция с платежными системами</li>
+                            <li>Мультиязычность</li>
+                            <li>Интеграция с 1С</li>
+                            <li>Онлайн-чат</li>
+                            <li>Система отзывов</li>
+                            <li>Карта проезда</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="price-block">
+                    <div class="final-price">от 1600 BYN</div>
+                    <p class="price-note">Стоимость рассчитывается индивидуально по количеству страниц и функционалу</p>
+                    <button class="order-btn">Заказать услугу</button>
+                </div>
+            </div>
+
+            <!-- РЕДИЗАЙН -->
+            <div class="details-content" id="redesign-details">
+                <div class="details-header">
+                    <h2 class="details-title">Редизайн/доработка</h2>
+                    <p class="details-subtitle">Дешево, быстро, качественно - улучшим существующий сайт</p>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-block">
+                        <h3>Анализ и улучшения</h3>
+                        <ul>
+                            <li>Аудит текущего сайта</li>
+                            <li>Анализ пользовательского поведения</li>
+                            <li>Рекомендации по улучшению конверсии</li>
+                            <li>Обновление дизайна</li>
+                            <li>Оптимизация скорости загрузки</li>
+                            <li>Улучшение юзабилити</li>
+                            <li>Адаптация под мобильные устройства</li>
+                            <li>Обновление контента</li>
+                        </ul>
+                        <div class="timeline">Срок выполнения: 3-10 рабочих дней</div>
+                    </div>
+
+                    <div class="detail-block">
+                        <h3>Технические доработки</h3>
+                        <ul>
+                            <li>Исправление ошибок и багов</li>
+                            <li>Добавление нового функционала</li>
+                            <li>Интеграция с внешними сервисами</li>
+                            <li>Обновление системы безопасности</li>
+                            <li>Оптимизация для поисковых систем</li>
+                            <li>Настройка аналитики</li>
+                            <li>Резервное копирование</li>
+                            <li>Техническая поддержка</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="price-block">
+                    <div class="final-price">от 200 BYN</div>
+                    <p class="price-note">Стоимость зависит от объема и сложности работ</p>
+                    <button class="order-btn">Заказать услугу</button>
+                </div>
+            </div>
+
+            <!-- SMM -->
+            <div class="details-content" id="smm-details">
+                <div class="details-header">
+                    <h2 class="details-title">SMM - ведение</h2>
+                    <p class="details-subtitle">Контент + стратегия продвижения в социальных сетях</p>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-block">
+                        <h3>Базовое ведение</h3>
+                        <ul>
+                            <li>Анализ целевой аудитории и конкурентов</li>
+                            <li>Разработка контент-стратегии</li>
+                            <li>Создание контент-плана на месяц</li>
+                            <li>5 уникальных постов в неделю</li>
+                            <li>3 сторис ежедневно</li>
+                            <li>Работа с хештегами и геометками</li>
+                            <li>Модерация комментариев</li>
+                            <li>Еженедельная аналитика</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-block">
+                        <h3>Дополнительные услуги</h3>
+                        <ul>
+                            <li>Разработка визуального стиля - от 300 BYN</li>
+                            <li>Фотосессия для контента - от 500 BYN</li>
+                            <li>Видеоконтент - от 400 BYN</li>
+                            <li>Ведение нескольких аккаунтов - от 1200 BYN</li>
+                            <li>Организация конкурсов - от 200 BYN</li>
+                            <li>Работа с блогерами - от 300 BYN</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="price-block">
+                    <div class="final-price">от 800 BYN/мес</div>
+                    <p class="price-note">Минимальный срок сотрудничества - 3 месяца</p>
+                    <button class="order-btn">Заказать услугу</button>
+                </div>
+            </div>
+
+            <!-- ТАРГЕТ -->
+            <div class="details-content" id="target-details">
+                <div class="details-header">
+                    <h2 class="details-title">Таргет реклама</h2>
+                    <p class="details-subtitle">Настройка и ведение рекламных кампаний в Facebook/Instagram</p>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-block">
+                        <h3>Настройка рекламы</h3>
+                        <ul>
+                            <li>Анализ целевой аудитории</li>
+                            <li>Создание рекламных креативов</li>
+                            <li>Написание продающих текстов</li>
+                            <li>Настройка пикселя аналитики</li>
+                            <li>Сегментация аудитории</li>
+                            <li>A/B тестирование объявлений</li>
+                            <li>Настройка ретаргетинга</li>
+                            <li>Оптимизация ставок</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-block">
+                        <h3>Ведение и аналитика</h3>
+                        <ul>
+                            <li>Ежедневный мониторинг кампаний</li>
+                            <li>Корректировка настроек</li>
+                            <li>Анализ показателей эффективности</li>
+                            <li>Отчеты раз в неделю</li>
+                            <li>Рекомендации по улучшению</li>
+                            <li>Работа с негативными отзывами</li>
+                            <li>Масштабирование успешных кампаний</li>
+                            <li>Оптимизация бюджета</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="price-block">
+                    <div class="final-price">от 850 BYN/мес</div>
+                    <p class="price-note">+ бюджет на рекламу от 200 BYN/мес</p>
+                    <button class="order-btn">Заказать услугу</button>
+                </div>
+            </div>
+
+            <!-- КОМПЛЕКСНЫЙ SMM -->
+            <div class="details-content" id="complex-details">
+                <div class="details-header">
+                    <h2 class="details-title">Комплексный SMM</h2>
+                    <p class="details-subtitle">SMM + таргет = максимальный охват и конверсия</p>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-block">
+                        <h3>SMM составляющая</h3>
+                        <ul>
+                            <li>Полное ведение социальных сетей</li>
+                            <li>Разработка контент-стратегии</li>
+                            <li>8 постов в неделю</li>
+                            <li>5 сторис ежедневно</li>
+                            <li>Работа с сообществом</li>
+                            <li>Модерация комментариев 24/7</li>
+                            <li>Разработка уникального контента</li>
+                            <li>Еженедельная аналитика</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-block">
+                        <h3>Таргетированная реклама</h3>
+                        <ul>
+                            <li>Настройка рекламных кампаний</li>
+                            <li>Ежедневный мониторинг</li>
+                            <li>Оптимизация ставок</li>
+                            <li>A/B тестирование креативов</li>
+                            <li>Ретаргетинг аудитории</li>
+                            <li>Анализ эффективности</li>
+                            <li>Регулярные корректировки</li>
+                            <li>Отчеты о результатах</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="price-block">
+                    <div class="final-price">от 1500 BYN/мес</div>
+                    <p class="price-note">+ бюджет на рекламу от 300 BYN/мес</p>
+                    <button class="order-btn">Заказать услугу</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        function showDetails(detailId) {
+            document.getElementById('details-section').classList.add('active');
+            document.getElementById(detailId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideDetails() {
+            document.getElementById('details-section').classList.remove('active');
+            document.querySelectorAll('.details-content').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') hideDetails();
+        });
+
+        // Закрытие по клику вне контейнера
+        document.getElementById('details-section').addEventListener('click', function (e) {
+            if (e.target === this) hideDetails();
+        });
+    </script>
+</body>
+
+</html>
